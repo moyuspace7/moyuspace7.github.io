@@ -1,0 +1,111 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self' https://moyu-space.pages.dev; script-src 'self' 'sha256-8YL1ZBZrZouF7/LkSJ6WfOPtV9HBQ6nlnwY6W6EpWCY=' 'sha256-RRHUvXmieopl0aHSVNYE4D4r/jao43iF/NoO1Np2EWY=' 'sha256-OefwludDjBOJhM/fLMU7wryJH37z+YzXvBsvpHwAfvs='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; frame-src 'self'; connect-src 'self' https://moyu-space.pages.dev"><meta name="viewport" content="width=device-width, initial-scale=1"><title>文章归档 · 摸鱼空间</title><meta name="description" content="按内容日期浏览文章，另列尚未登记日期的文章。"><meta name="theme-color" content="#fff8f6"><link rel="canonical" href="https://moyuspace7.github.io/archive/"><link rel="alternate" type="application/rss+xml" title="摸鱼空间 · 文章订阅" href="/rss.xml"><meta property="og:site_name" content="摸鱼空间"><meta property="og:type" content="website"><meta property="og:title" content="文章归档 · 摸鱼空间"><meta property="og:description" content="按内容日期浏览文章，另列尚未登记日期的文章。"><meta property="og:url" content="https://moyuspace7.github.io/archive/"><meta property="og:image" content="https://moyuspace7.github.io/art/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="摸鱼空间：让想法有处可放，让好奇慢慢生长。"><meta property="og:locale" content="zh_CN"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="文章归档 · 摸鱼空间"><meta name="twitter:description" content="按内容日期浏览文章，另列尚未登记日期的文章。"><meta name="twitter:image" content="https://moyuspace7.github.io/art/og-cover.jpg"><meta name="twitter:image:alt" content="摸鱼空间：让想法有处可放，让好奇慢慢生长。"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"摸鱼空间","url":"https://moyuspace7.github.io","description":"收好日常问题，也为之后的学习留一些空间。","inLanguage":"zh-CN"}</script><link rel="icon" type="image/svg+xml" href="/favicon.svg"><script>// Inlined in every page head so navigation paints the saved theme immediately.
+(() => {
+  const key = 'moyu-theme';
+  const valid = (value) => value === 'light' || value === 'dark';
+  const root = document.documentElement;
+  const systemDark = typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  let activeTheme = 'light';
+  let sessionChoice = null;
+  const readTheme = () => {
+    if (valid(sessionChoice)) return sessionChoice;
+    try {
+      const saved = localStorage.getItem(key);
+      if (valid(saved)) return saved;
+      const legacy = localStorage.getItem('starlight-theme');
+      if (valid(legacy)) {
+        localStorage.setItem(key, legacy);
+        return legacy;
+      }
+    } catch {}
+    // No saved choice yet: follow the visitor's system preference.
+    if (systemDark) return systemDark.matches ? 'dark' : 'light';
+    return activeTheme;
+  };
+  const hasSavedChoice = () => {
+    if (valid(sessionChoice)) return true;
+    try { return valid(localStorage.getItem(key)); } catch { return false; }
+  };
+  const updateControls = () => {
+    const dark = root.dataset.theme === 'dark';
+    document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+      button.setAttribute('aria-pressed', String(dark));
+      button.setAttribute('title', dark ? '切换到白天模式' : '切换到夜间模式');
+    });
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#241e2a' : '#fff8f6');
+  };
+  const apply = (theme) => {
+    activeTheme = theme;
+    root.dataset.theme = theme;
+    root.style.colorScheme = theme;
+    updateControls();
+  };
+  apply(readTheme());
+  document.addEventListener('DOMContentLoaded', updateControls, { once: true });
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element) || !event.target.closest('[data-theme-toggle]')) return;
+    const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    apply(theme);
+    // Keep this visit's manual choice even when browser storage is unavailable.
+    sessionChoice = theme;
+    try { localStorage.setItem(key, theme); sessionChoice = null; } catch {}
+  });
+  // Browser Back/Forward can restore a page without rerunning its head script.
+  window.addEventListener('pageshow', () => apply(readTheme()));
+  window.addEventListener('storage', (event) => {
+    if (event.key === key || event.key === null) apply(readTheme());
+  });
+  // Only mirror live system changes while the visitor has not chosen a theme.
+  systemDark?.addEventListener('change', () => {
+    if (!hasSavedChoice()) apply(readTheme());
+  });
+})();
+</script><script>(function(){const publicOrigin = "https://moyuspace7.github.io";
+const displayUrl = "https://moyu-space.pages.dev/api/display";
+const displayRequestOptions = {"method":"GET","credentials":"omit","cache":"no-store","referrerPolicy":"no-referrer","redirect":"error"};
+
+  if (location.origin === publicOrigin) {
+    document.documentElement.dataset.publicDisplay = 'pending';
+    // Start the anonymous request while the HTML and modules are still loading.
+    // Its contents are only used after validation by public-display.mjs.
+    if (window.AbortSignal?.timeout) {
+      window.moyuDisplayRequest = fetch(displayUrl, { ...displayRequestOptions, signal: AbortSignal.timeout(5000) })
+        .then(response => response.ok ? response.json() : null).catch(() => null);
+    }
+    const progress = () => {
+      if (document.documentElement.dataset.publicDisplay !== 'pending' || document.querySelector('[data-display-progress]')) return;
+      const note = document.createElement('div');
+      note.setAttribute('role', 'status'); note.setAttribute('data-display-progress', '');
+      note.textContent = '正在载入栏目…';
+      document.body.append(note);
+    };
+    if (document.readyState === 'loading') document.addEventListener('readystatechange', progress, { once: true });
+    const stopProgress = () => document.querySelector('[data-display-progress]')?.remove();
+    let timer;
+    const fail = () => {
+      clearTimeout(timer);
+      stopProgress();
+      document.documentElement.dataset.publicDisplay = 'error';
+      const show = () => {
+        if (document.documentElement.dataset.publicDisplay !== 'error' || document.querySelector('[data-display-error]')) return;
+        const notice = document.createElement('aside'); notice.className = 'public-display-notice'; notice.setAttribute('data-display-error', ''); notice.setAttribute('role', 'status');
+        const text = document.createElement('span'); text.textContent = '暂时无法同步展示设置，请重试。';
+        const retry = document.createElement('button'); retry.type = 'button'; retry.textContent = '重新加载'; retry.addEventListener('click', () => location.reload());
+        notice.append(text, retry);
+        const main = document.querySelector('body > main');
+        if (main) main.before(notice);
+        else document.body.append(notice);
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show, { once: true }); else show();
+    };
+    window.addEventListener('moyu:display-failed', fail);
+    window.addEventListener('moyu:display-ready', () => { clearTimeout(timer); stopProgress(); document.querySelector('[data-display-error]')?.remove(); });
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) { clearTimeout(timer); timer = setTimeout(fail, 6500); progress(); }
+    });
+    // The module or network can fail before initialization. Keep a finite wait
+    // and a usable retry message instead of revealing unverified modules.
+    timer = setTimeout(fail, 6500);
+  }
+})();</script><script type="module" src="/_astro/PublicDisplay.astro_astro_type_script_index_0_lang.B17MEuqp.js"></script><style>.navigation-transition{z-index:1000;box-sizing:border-box;color:#fff8f6;text-align:center;opacity:0;overscroll-behavior:contain;background:radial-gradient(at 20% 10%,#99848a66,#0000 62%),radial-gradient(at 90% 85%,#49485955,#0000 65%),#746c78;border:0;flex-direction:column;justify-content:center;align-items:center;gap:18px;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:24px;font:14px/1.8 Segoe UI,PingFang SC,Microsoft YaHei,sans-serif;transition:opacity .48s;display:flex;position:fixed;inset:0}dialog.navigation-transition:not([open]){display:none}.navigation-transition::backdrop{background:0 0}.navigation-transition.is-visible{opacity:1}.navigation-transition p{letter-spacing:.08em;margin:0}.navigation-transition-spinner{border:1px solid #fff8f640;border-top-color:#fff8f6;border-radius:50%;width:30px;height:30px;animation:1.2s linear infinite navigation-progress}.navigation-transition button,.navigation-transition a{font:inherit;color:inherit;cursor:pointer;background:0 0;border:1px solid #fff8f670;border-radius:8px;min-height:44px;padding:7px 20px;text-decoration:none}.navigation-transition button:focus-visible,.navigation-transition a:focus-visible{outline-offset:5px;outline:2px solid #fff8f6}.navigation-transition .navigation-cancel{margin-top:12px;font-size:12px}.navigation-arrival{opacity:1;transition:opacity .72s;animation:.72s 8s forwards navigation-arrival-fallback}.navigation-arrival.is-ready{opacity:0;pointer-events:none;animation:none}@keyframes navigation-progress{to{transform:rotate(360deg)}}@keyframes navigation-arrival-fallback{to{opacity:0;visibility:hidden;pointer-events:none}}@media (prefers-reduced-motion:reduce){.navigation-transition{transition:none}.navigation-transition-spinner{animation:none}.navigation-arrival{display:none}}
+section:where(.astro-maku5qik):not(:has(li:not([data-display-hidden]))),.narrow-page:where(.astro-maku5qik):has(li:not([data-display-hidden])) .empty:where(.astro-maku5qik){display:none}h2:where(.astro-maku5qik){margin:2rem 0 .6rem;font-size:1.15rem}ul:where(.astro-maku5qik){margin:0;padding:0;list-style:none}li:where(.astro-maku5qik){border-bottom:1px solid var(--line)}li:where(.astro-maku5qik) a:where(.astro-maku5qik){flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.4rem;padding:.9rem 0;line-height:1.65;display:flex}small:where(.astro-maku5qik){color:var(--muted);font-variant-numeric:tabular-nums}.page-lede:where(.astro-maku5qik) a:where(.astro-maku5qik),li:where(.astro-maku5qik) a:where(.astro-maku5qik):hover span:where(.astro-maku5qik){color:var(--green);text-underline-offset:.25em;text-decoration:underline}
+</style><link rel="stylesheet" href="/_astro/ThemeProvider.DKziCr-6.css"><link rel="stylesheet" href="/_astro/global.DHgEJjsU.css"><link rel="stylesheet" href="/_astro/SiteLayout.DCfL1_OR.css"><script type="module" src="/_astro/page.cNngjUgL.js"></script></head><body><a class="skip-link" href="#main">跳转到内容</a><header class="site-header"><div class="header-inner"><a class="brand" href="/" aria-label="摸鱼空间首页"><img src="/favicon.svg" alt="" width="35" height="35"><span>摸鱼空间<small>MY LITTLE CORNER</small></span></a><nav class="main-nav" aria-label="主导航"><a href="/">首页</a><!--display:start:learning--><a data-display-module="learning" href="/learning/">学习</a><!--display:end:learning--><!--display:start:misc--><a data-display-module="misc" href="/misc/">杂项</a><!--display:end:misc--><!--display:start:library--><a data-display-module="library" href="/library/">资料索引</a><!--display:end:library--><!--display:start:about--><a data-display-module="about" href="/about/">关于</a><!--display:end:about--></nav><div class="header-tools"><button type="button" class="search-trigger icon-button astro-ac66eqjo" data-open-search aria-label="搜索文章与资料"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="astro-ac66eqjo" aria-hidden="true"><path d="M21 21l-5-5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"></path></svg><span class="search-label astro-ac66eqjo">搜索</span><kbd class="astro-ac66eqjo">Ctrl K</kbd></button><dialog id="site-search" class="search-dialog astro-ac66eqjo" aria-label="搜索文章与资料" data-search-origin="https://moyu-space.pages.dev" data-result-origin="https://moyu-space.pages.dev" data-manage-origin="https://moyu-space.pages.dev"><div class="search-field astro-ac66eqjo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="astro-ac66eqjo" aria-hidden="true"><path d="M21 21l-5-5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"></path></svg><input id="site-search-input" type="search" placeholder="搜索文章与资料…" aria-label="搜索文章与资料" aria-describedby="search-hint" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="1024" class="astro-ac66eqjo"><input id="site-entry-input" type="password" placeholder="输入暗号" aria-label="进入暗号" aria-describedby="search-hint" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="1024" hidden class="astro-ac66eqjo"><button type="button" class="search-action astro-ac66eqjo" data-verify-entry hidden>验证</button><button type="button" class="icon-button astro-ac66eqjo" data-close-search aria-label="关闭搜索">关闭</button></div><div class="search-options astro-ac66eqjo"><p id="search-hint" class="search-hint astro-ac66eqjo">关键词只在本机匹配，可用空格分隔。</p><button type="button" class="search-action astro-ac66eqjo" data-toggle-entry>使用暗号</button></div><div id="search-results" class="search-results astro-ac66eqjo" aria-live="polite" aria-busy="false"></div></dialog><dialog id="navigation-transition" class="navigation-transition astro-ac66eqjo" aria-label="正在打开页面"><span class="navigation-transition-spinner astro-ac66eqjo" aria-hidden="true"></span><p data-navigation-status role="status" aria-live="polite" class="astro-ac66eqjo">正在打开…</p><button type="button" class="navigation-cancel astro-ac66eqjo" data-cancel-navigation>返回搜索</button></dialog><script type="module" src="/_astro/Search.astro_astro_type_script_index_0_lang.DuOr3uUg.js"></script><button id="theme-toggle" class="moyu-theme-toggle astro-l6lhmie6" type="button" data-theme-toggle aria-label="切换明暗主题" aria-pressed="false" title="切换到夜间模式"><svg class="theme-sun astro-l6lhmie6" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0" class="astro-l6lhmie6"></path></svg><svg class="theme-moon astro-l6lhmie6" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.1A8.6 8.6 0 0 1 9.9 3.5 8.6 8.6 0 1 0 20.5 14.1Z" class="astro-l6lhmie6"></path></svg></button></div></div></header><main id="main"><div class="page-shell narrow-page astro-maku5qik"><a href="/" class="back-link astro-maku5qik">← 回到首页</a><span class="eyebrow astro-maku5qik">ARTICLE ARCHIVE</span><h1 class="page-title astro-maku5qik">文章归档</h1><p class="page-lede astro-maku5qik">按写作、整理或内容更新中最近的日期排列。<a href="/rss.xml" class="astro-maku5qik">订阅有日期的文章 ↗</a></p><section class="astro-maku5qik"><h2 class="astro-maku5qik">2026 年 10 月</h2><ul class="astro-maku5qik"><!--display:start:repair--><li data-display-module="repair" class="astro-maku5qik"><a href="/repair/2026-09-25/" class="astro-maku5qik"><span class="astro-maku5qik">09 月 25 日｜异常重启的历史线索</span><small class="astro-maku5qik">整理于 <time datetime="2026-10-18" class="astro-maku5qik">2026-10-18</time></small></a></li><!--display:end:repair--><!--display:start:repair--><li data-display-module="repair" class="astro-maku5qik"><a href="/repair/2026-10-11/" class="astro-maku5qik"><span class="astro-maku5qik">10 月 11 日｜沿服务依赖恢复 Wi‑Fi</span><small class="astro-maku5qik">整理于 <time datetime="2026-10-18" class="astro-maku5qik">2026-10-18</time></small></a></li><!--display:end:repair--><!--display:start:repair--><li data-display-module="repair" class="astro-maku5qik"><a href="/repair/2026-10-12/" class="astro-maku5qik"><span class="astro-maku5qik">10 月 12 日｜系统文件修复通过，继续保留睡眠问题</span><small class="astro-maku5qik">整理于 <time datetime="2026-10-18" class="astro-maku5qik">2026-10-18</time></small></a></li><!--display:end:repair--><!--display:start:repair--><li data-display-module="repair" class="astro-maku5qik"><a href="/repair/2026-10-13/" class="astro-maku5qik"><span class="astro-maku5qik">10 月 13 日｜新转储把排查带回内存相关路径</span><small class="astro-maku5qik">整理于 <time datetime="2026-10-18" class="astro-maku5qik">2026-10-18</time></small></a></li><!--display:end:repair--><!--display:start:repair--><li data-display-module="repair" class="astro-maku5qik"><a href="/repair/2026-10-14/" class="astro-maku5qik"><span class="astro-maku5qik">10 月 14 日｜测试通过与异常证据可以同时存在</span><small class="astro-maku5qik">整理于 <time datetime="2026-10-18" class="astro-maku5qik">2026-10-18</time></small></a></li><!--display:end:repair--></ul></section><section class="astro-maku5qik"><h2 class="astro-maku5qik">未登记日期</h2><ul class="astro-maku5qik"><!--display:start:math--><li data-display-module="math" class="astro-maku5qik"><a href="/learning/math/research/shape-derivative/active-boundary/" class="astro-maku5qik"><span class="astro-maku5qik">5. 严格活跃边界与高阶展开</span></a></li><!--display:end:math--><!--display:start:math--><li data-display-module="math" class="astro-maku5qik"><a href="/learning/math/research/shape-derivative/background/" class="astro-maku5qik"><span class="astro-maku5qik">1. 背景与问题设定</span></a></li><!--display:end:math--><!--display:start:math--><li data-display-module="math" class="astro-maku5qik"><a href="/learning/math/research/shape-derivative/examples-and-stability/" class="astro-maku5qik"><span class="astro-maku5qik">4. 简单例子与区域稳定性</span></a></li><!--display:end:math--><!--display:start:math--><li data-display-module="math" class="astro-maku5qik"><a href="/learning/math/research/shape-derivative/liouville-counterexample/" class="astro-maku5qik"><span class="astro-maku5qik">6. 三维实心环面上的 Liouville 反例</span></a></li><!--display:end:math--><!--display:start:math--><li data-display-module="math" class="astro-maku5qik"><a href="/learning/math/research/shape-derivative/main-theorem/" class="astro-maku5qik"><span class="astro-maku5qik">3. 主要定理：左右导数与可微性</span></a></li><!--display:end:math--><!--display:start:math--><li data-display-module="math" class="astro-maku5qik"><a href="/learning/math/research/shape-derivative/references/" class="astro-maku5qik"><span class="astro-maku5qik">7. 适用范围与参考文献</span></a></li><!--display:end:math--><!--display:start:math--><li data-display-module="math" class="astro-maku5qik"><a href="/learning/math/research/shape-derivative/tools/" class="astro-maku5qik"><span class="astro-maku5qik">2. 工具：光滑次解与紧空间对偶</span></a></li><!--display:end:math--><!--display:start:notes--><li data-display-module="notes" class="astro-maku5qik"><a href="/notes/today/" class="astro-maku5qik"><span class="astro-maku5qik">第一次修改网站的记录</span></a></li><!--display:end:notes--><!--display:start:projects--><li data-display-module="projects" class="astro-maku5qik"><a href="/projects/moyu-space/" class="astro-maku5qik"><span class="astro-maku5qik">摸鱼空间的文章是怎样发布的</span></a></li><!--display:end:projects--><!--display:start:repair--><li data-display-module="repair" class="astro-maku5qik"><a href="/repair/blue-screen/" class="astro-maku5qik"><span class="astro-maku5qik">蓝屏与内存检查：证据怎样分层</span></a></li><!--display:end:repair--><!--display:start:repair--><li data-display-module="repair" class="astro-maku5qik"><a href="/repair/network-recovery/" class="astro-maku5qik"><span class="astro-maku5qik">Windows 网络服务恢复：从错误码查到权限</span></a></li><!--display:end:repair--><!--display:start:repair--><li data-display-module="repair" class="astro-maku5qik"><a href="/repair/toolkit/" class="astro-maku5qik"><span class="astro-maku5qik">排查工具与记录模板</span></a></li><!--display:end:repair--></ul></section><p class="empty astro-maku5qik">暂时没有可展示的文章。</p></div></main><div class="page-shell footer-wrap"><footer class="space-footer astro-nns7i3if"><div class="astro-nns7i3if"><a class="name astro-nns7i3if" href="/">摸鱼空间</a><span class="astro-nns7i3if">慢慢来，比较快。</span></div><nav aria-label="网站信息" class="astro-nns7i3if"><a href="/archive/" class="astro-nns7i3if">文章归档</a><a href="/rss.xml" class="astro-nns7i3if">RSS 订阅</a><a href="/privacy/" class="astro-nns7i3if">隐私与引用</a><a href="https://github.com/moyuspace7/moyuspace7.github.io/issues" rel="noreferrer" class="astro-nns7i3if">反馈问题</a></nav></footer></div></body></html>
